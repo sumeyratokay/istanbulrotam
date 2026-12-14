@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>İstanbul'da Gezilecek Yerler</title>
+  <!-- Yazı tipleri (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ÜST MENÜ -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#anasayfa" class="logo">İstanbul<span>.</span>rehber</a>
+
+      <nav id="menu" class="nav" aria-label="Ana menü">
+        <a href="#yerler">Yerler</a>
+        <a href="#rota">1 Günlük Rota</a>
+        <a href="#ulasim">Ulaşım</a>
+        <a href="#oneri">Öneri Gönder</a>
+      </nav>
+
+      <div class="header__actions">
+        <button id="temaDugmesi" class="icon-btn" aria-label="Koyu temaya geç">🌙</button>
+        <button id="menuDugmesi" class="icon-btn menu-btn" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- GİRİŞ BÖLÜMÜ -->
+    <section id="anasayfa" class="hero">
+      <div class="container">
+        <p class="badge">İki kıtayı birleştiren şehir</p>
+        <h1>İstanbul'da görmeden dönmemeniz gereken yerler</h1>
+        <p class="lead">Tarihi yarımadadan Boğaz kıyılarına, çarşılardan kahvaltı semtlerine kadar seçtiğimiz duraklara göz atın. Beğendiklerinizi favorilerinize ekleyin.</p>
+        <div class="hero__buttons">
+          <a href="#yerler" class="btn btn--gold">Yerleri keşfet</a>
+          <a href="#rota" class="btn btn--outline">Rotayı gör</a>
+        </div>
+
+        <ul class="stats">
+          <li><strong id="yerSayisi">0</strong> gezi durağı</li>
+          <li><strong>2</strong> kıta</li>
+          <li><strong>1</strong> günde ana rota</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- GEZİLECEK YERLER -->
+    <section id="yerler" class="section">
+      <div class="container">
+        <h2>Gezilecek yerler</h2>
+        <p class="section__desc">Kategori seçin ya da arama kutusuna yer adı yazın. Kalp düğmesiyle favorilerinizi işaretleyin.</p>
+
+        <div class="toolbar">
+          <div class="chips" id="kategoriler">
+            <button class="chip is-active" data-kategori="Tümü">Tümü</button>
+            <button class="chip" data-kategori="Tarihi">Tarihi</button>
+            <button class="chip" data-kategori="Çarşı">Çarşı</button>
+            <button class="chip" data-kategori="Manzara">Manzara</button>
+            <button class="chip" data-kategori="Doğa">Doğa</button>
+            <button class="chip" data-kategori="Semt">Semt</button>
+            <button class="chip" data-kategori="Favoriler">❤ Favorilerim (<span id="favoriSayisi">0</span>)</button>
+          </div>
+          <input id="arama" type="search" placeholder="Yer ara... (ör. Galata)" aria-label="Yer ara">
+        </div>
+
+        <div id="yerListesi" class="grid"></div>
+        <p id="bosMesaj" class="bos" hidden>Aramanıza uygun yer bulunamadı. Başka bir kelime deneyin.</p>
+      </div>
+    </section>
+
+    <!-- 1 GÜNLÜK ROTA -->
+    <section id="rota" class="section section--alt">
+      <div class="container">
+        <h2>1 günlük örnek rota</h2>
+        <p class="section__desc">İstanbul'a ilk kez geliyorsanız bu sırayla ilerleyerek en önemli yerleri tek günde görebilirsiniz.</p>
+
+        <ol class="timeline">
+          <li><span class="saat">09.00</span><div><h3>Sultanahmet</h3><p>Ayasofya, Sultanahmet Camii ve Yerebatan Sarnıcı yan yana. Sabah erken gitmek kuyruğu azaltır.</p></div></li>
+          <li><span class="saat">13.00</span><div><h3>Kapalıçarşı ve Mısır Çarşısı</h3><p>Öğle yemeğini çarşı çevresinde yiyin, ardından baharat ve lokum alışverişi yapın.</p></div></li>
+          <li><span class="saat">16.00</span><div><h3>Galata ve Karaköy</h3><p>Galata Kulesi'ne çıkıp şehri yukarıdan izleyin, sonra Karaköy'de kahve molası verin.</p></div></li>
+          <li><span class="saat">18.30</span><div><h3>Kadıköy vapuru</h3><p>Günü, vapurla Asya yakasına geçip gün batımını denizden izleyerek bitirin.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ULAŞIM (SEKMELİ) -->
+    <section id="ulasim" class="section">
+      <div class="container">
+        <h2>Şehirde ulaşım</h2>
+        <p class="section__desc">Bir sekme seçin, o ulaşım türünün işinize nerede yarayacağını görün.</p>
+
+        <div class="tabs" role="tablist">
+          <button class="tab is-active" role="tab" data-hedef="panel-tramvay">Tramvay</button>
+          <button class="tab" role="tab" data-hedef="panel-vapur">Vapur</button>
+          <button class="tab" role="tab" data-hedef="panel-marmaray">Marmaray</button>
+        </div>
+
+        <div id="panel-tramvay" class="panel is-active" role="tabpanel">
+          <div>
+            <h3>Tarihi yarımada için en kolay yol</h3>
+            <p>T1 tramvayı Sultanahmet, Eminönü ve Karaköy gibi gezilecek yerlerin çoğundan geçer. Bu bölgede araba kullanmaya gerek kalmaz.</p>
+          </div>
+          <div class="ipucu">Sultanahmet, Eminönü ve Karaköy durakları aynı hat üzerinde.</div>
+        </div>
+
+        <div id="panel-vapur" class="panel" role="tabpanel">
+          <div>
+            <h3>Hem ulaşım hem manzara</h3>
+            <p>Eminönü, Karaköy ve Kabataş'tan Kadıköy ve Üsküdar'a vapur kalkar. Kısa bir yolculukta Boğaz'ı ve şehir silüetini görürsünüz.</p>
+          </div>
+          <div class="ipucu">Gün batımında dış güverteden izlemek için biraz erken gidin.</div>
+        </div>
+
+        <div id="panel-marmaray" class="panel" role="tabpanel">
+          <div>
+            <h3>Kıtalar arası hızlı geçiş</h3>
+            <p>Marmaray, Boğaz'ın altından geçerek Avrupa ve Asya yakasını birkaç dakikada birbirine bağlar. Trafik yoğunken işe yarar.</p>
+          </div>
+          <div class="ipucu">Sirkeci ve Üsküdar durakları arasında deniz altından geçer.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÖNERİ FORMU -->
+    <section id="oneri" class="section section--alt">
+      <div class="container container--narrow">
+        <h2>Siz de öneri gönderin</h2>
+        <p class="section__desc">Listede olmayan ama sizce görülmesi gereken bir yer var mı?</p>
+
+        <form id="form" novalidate>
+          <label for="ad">Adınız</label>
+          <input id="ad" type="text" placeholder="Ayşe Yılmaz">
+          <small class="hata" id="ad-hata"></small>
+
+          <label for="eposta">E-posta</label>
+          <input id="eposta" type="email" placeholder="ayse@ornek.com">
+          <small class="hata" id="eposta-hata"></small>
+
+          <label for="mesaj">Önerdiğiniz yer ve nedeni</label>
+          <textarea id="mesaj" rows="4" placeholder="Örn. Balat: renkli evleri ve kafeleri için..."></textarea>
+          <small class="hata" id="mesaj-hata"></small>
+
+          <button type="submit" class="btn btn--primary">Öneriyi gönder</button>
+          <p id="basari" class="basari" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>İnternet Programlama Dersi Projesi · Hazırlayan: <strong>Sümeyra Tokay</strong></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
